@@ -10,5 +10,26 @@ function calculateMedian(list) {
   const median = list.splice(middleIndex, 1)[0];
   return median;
 }
+function calculateMedian(list) {
+  // Filter out non-number values from the list
+  const numbers = list.filter(item => typeof item === 'number');
+  
+  // If no numbers are found, return null
+  if (numbers.length === 0) {
+    return null;
+  }
 
+  // Sort the numbers in ascending order
+  numbers.sort((a, b) => a - b);
+
+  // Calculate the median
+  const middleIndex = Math.floor(numbers.length / 2);
+  if (numbers.length % 2 === 0) {
+    // If even number of elements, return the average of the two middle elements
+    return (numbers[middleIndex - 1] + numbers[middleIndex]) / 2;
+  } else {
+    // If odd number of elements, return the middle element
+    return sorted[middleIndex];
+  }
+}
 module.exports = calculateMedian;
